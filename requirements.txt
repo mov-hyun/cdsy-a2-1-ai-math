@@ -1,0 +1,8 @@
+# Python 3.8+; pip selects versions compatible with the interpreter.
+# Verified on Python 3.12.16 with NumPy 2.5.5, Matplotlib 3.11.2,
+# nbformat 5.11.1, nbclient 0.11.0, and ipykernel 7.4.0.
+numpy>=1.21,<3
+matplotlib>=3.4,<4
+nbformat>=5.1,<6
+nbclient>=0.6,<1
+ipykernel>=6,<8
