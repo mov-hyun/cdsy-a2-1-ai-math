@@ -111,9 +111,11 @@ def optimize(optimizer, gradient, initial, steps):
 
 
 def settling_step(losses, threshold):
-    """Return the first index whose whole remaining recorded tail is ≤ threshold."""
-    above = np.flatnonzero(np.asarray(losses) > threshold)
-    index = int(above[-1] + 1) if above.size else 0
+    """Return the first index from which all recorded losses are finite and ≤ threshold."""
+    losses = np.asarray(losses)
+    within_threshold = np.isfinite(losses) & (losses <= threshold)
+    violations = np.flatnonzero(~within_threshold)
+    index = int(violations[-1] + 1) if violations.size else 0
     return index if index < len(losses) else None
 
 
@@ -138,7 +140,7 @@ def plot_convergence_paths(ax, paths, y_weight=1.0):
     # widths keep their shared segment visible, while the history shows timing.
     for name, marker, width in [("Vanilla GD", "o", 2.7), ("Momentum", "x", 1.2)]:
         path = paths[name]
-        ax.plot(*path.T, linestyle=":", marker=marker, markevery=[1, 2, 3, 4, 5],
+        ax.plot(*path.T, linestyle=":", marker=marker, markevery=slice(1, 6),
                 ms=4, lw=width, color=COLORS[name], label=name)
     start = paths["Vanilla GD"][0]
     ax.scatter(*start, s=52, marker="s", facecolor="white", edgecolor="#273746",

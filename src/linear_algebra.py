@@ -160,8 +160,8 @@ def run(output_dir):
           f"|v·v_ref|={alignment:.9f}")
     assert relative_error <= 0.05 and np.isclose(alignment, 1)
 
-    path = Path(__file__).resolve().parents[1] / "data" / "grace_hopper_64.png"
-    image = np.asarray(plt.imread(path), dtype=float)
+    path = Path(__file__).resolve().parents[1] / "data" / "grace_hopper_64.npy"
+    image = np.load(path, allow_pickle=False)
     assert image.shape == (64, 64)
     svd = plot_svd(image, output_dir / "svd_compression.png")
     errors = []

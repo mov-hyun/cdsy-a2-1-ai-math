@@ -15,9 +15,12 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python run_experiments.py
+python -m unittest discover -s tests -v
 ```
 
 [실행 스크립트](run_experiments.py)는 모듈 3개의 실험을 수행한 뒤 노트북 2개를 각각 새 커널에서 처음부터 실행한다. 검산 결과는 터미널과 노트북 셀에, 그림 8장은 [outputs](outputs)에 저장한다. 난수 시드는 42다. 제출된 결과는 GitHub에서 노트북과 그림을 열어 바로 확인할 수 있다.
+
+마지막 명령은 손실이 NaN·무한대로 변할 때의 수렴 판정과 갱신이 5회 이하인 경로의 PNG 저장을 검사한다.
 
 ## 선형대수와 미분
 
@@ -41,7 +44,7 @@ python run_experiments.py
 
 `k=10`에서는 원래 픽셀 수의 약 31.5%에 해당하는 계수로 얼굴의 윤곽을 복원했다. `k=50`에서는 복원 오차가 더 작아지지만 보관할 계수가 원래 픽셀 수보다 많아진다. 64×64 행렬에서 쓸 수 있는 특잇값은 최대 64개이므로 `k=100` 요청에서는 64개를 모두 사용했다.
 
-입력은 미 해군 사진가 James S. Davis가 1984년에 촬영한 그레이스 호퍼의 공식 초상이다. Matplotlib에 포함된 사진을 중앙 정사각형으로 잘라 회색조로 바꾸고, 8×8 블록마다 평균을 구해 축소했다. [입력 사진](data/grace_hopper_64.png) · [미 해군 사진 기록](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96919-KN.html) · [공개 이용 조건](https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg)
+입력은 미 해군 사진가 James S. Davis가 1984년에 촬영한 그레이스 호퍼의 공식 초상이다. Matplotlib에 포함된 사진을 중앙 정사각형으로 잘라 회색조로 바꾸고, 8×8 블록마다 평균을 구해 축소했다. SVD 실험은 8비트 픽셀값을 255로 나눈 64×64 `float32` 배열을 NumPy로 읽는다. [실험 입력 배열](data/grace_hopper_64.npy) · [사진 미리보기](data/grace_hopper_64.png) · [미 해군 사진 기록](https://www.history.navy.mil/our-collections/photography/numerical-list-of-images/nhhc-series/nh-series/NH-96000/NH-96919-KN.html) · [공개 이용 조건](https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg)
 
 ## 역전파와 손실 함수
 
